@@ -1,17 +1,61 @@
 [project]
 name = "pdf-darker"
 version = "0.1.0"
-description = "Add your description here"
+description = "A CLI tool for selectively darkening light gray elements in PDF files"
 readme = "README.md"
 authors = [
     { name = "Glauber Brennon", email = "glauberbrennon@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "pikepdf>=10.3.0",
+]
 
 [project.scripts]
 pdf-darker = "pdf_darker:main"
 
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]
+
 [build-system]
 requires = ["uv_build>=0.9.18,<0.10.0"]
 build-backend = "uv_build"
+
+# Pytest configuration
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--cov=src/pdf_darker",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-fail-under=90",
+    "-v"
+]
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["src/pdf_darker"]
+omit = ["tests/*"]
+branch = true
+
+[tool.coverage.report]
+precision = 2
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if __name__ == .__main__.:",
+    "raise AssertionError",
+    "raise NotImplementedError",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"

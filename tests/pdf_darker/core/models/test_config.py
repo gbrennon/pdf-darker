@@ -1,117 +1,121 @@
-"""Tests for ColorProcessingConfig model."""
+"""Tests for color processing configuration using enums."""
 
 import pytest
 
-from src.pdf_darker.core.models.config import ColorProcessingConfig
+from src.pdf_darker.core.models.config import ColorProcessingConfig, ColorDefaults, ColorRange
 
 
 class TestColorProcessingConfig:
-    """Test cases for ColorProcessingConfig model."""
+    """Test cases for ColorProcessingConfig model using enums."""
 
     def test_default_values(self):
-        """Test that default values are set correctly."""
-        # Arrange & Act
+        """Test that default values match enum constants."""
         config = ColorProcessingConfig()
 
-        # Assert
-        assert config.threshold == 0.80
-        assert config.target == 0.25
-        assert config.max_color_diff == 0.1
+        assert config.threshold == ColorDefaults.LIGHTNESS_THRESHOLD.value
+        assert config.target == ColorDefaults.TARGET_DARKNESS.value
+        assert config.max_color_diff == ColorDefaults.GRAY_TOLERANCE.value
 
     def test_custom_values(self):
         """Test that custom values are set correctly."""
-        # Arrange
         threshold = 0.85
         target = 0.30
         max_color_diff = 0.15
 
-        # Act
         config = ColorProcessingConfig(
             threshold=threshold,
             target=target,
             max_color_diff=max_color_diff
         )
 
-        # Assert
         assert config.threshold == threshold
         assert config.target == target
         assert config.max_color_diff == max_color_diff
 
     def test_threshold_validation_valid_values(self):
-        """Test threshold validation with valid values."""
-        # Arrange
-        valid_thresholds = [0.0, 0.5, 1.0]
+        """Test threshold validation with valid values using range constants."""
+        valid_thresholds = [
+            ColorRange.MIN_VALUE.value,
+            0.5,
+            ColorRange.MAX_VALUE.value
+        ]
 
         for threshold in valid_thresholds:
-            # Act & Assert (no exception should be raised)
             config = ColorProcessingConfig(threshold=threshold)
             assert config.threshold == threshold
 
     def test_threshold_validation_invalid_values(self):
-        """Test threshold validation with invalid values."""
-        # Arrange
-        invalid_thresholds = [-0.1, 1.1, 2.0]
+        """Test threshold validation with invalid values outside valid ranges."""
+        invalid_thresholds = [
+            ColorRange.MIN_VALUE.value - 0.1,
+            ColorRange.MAX_VALUE.value + 0.1,
+            2.0
+        ]
 
         for threshold in invalid_thresholds:
-            # Act & Assert
-            with pytest.raises(ValueError, match="Threshold must be between 0.0 and 1.0"):
+            with pytest.raises(ValueError, match=f"Threshold must be between {ColorRange.MIN_VALUE.value} and {ColorRange.MAX_VALUE.value}"):
                 ColorProcessingConfig(threshold=threshold)
 
     def test_target_validation_valid_values(self):
-        """Test target validation with valid values."""
-        # Arrange
-        valid_targets = [0.0, 0.5, 1.0]
+        """Test target validation with valid values using range constants."""
+        valid_targets = [
+            ColorRange.MIN_VALUE.value,
+            0.5,
+            ColorRange.MAX_VALUE.value
+        ]
 
         for target in valid_targets:
-            # Act & Assert (no exception should be raised)
             config = ColorProcessingConfig(target=target)
             assert config.target == target
 
     def test_target_validation_invalid_values(self):
-        """Test target validation with invalid values."""
-        # Arrange
-        invalid_targets = [-0.1, 1.1, 2.0]
+        """Test target validation with invalid values outside valid ranges."""
+        invalid_targets = [
+            ColorRange.MIN_VALUE.value - 0.1,
+            ColorRange.MAX_VALUE.value + 0.1,
+            2.0
+        ]
 
         for target in invalid_targets:
-            # Act & Assert
-            with pytest.raises(ValueError, match="Target must be between 0.0 and 1.0"):
+            with pytest.raises(ValueError, match=f"Target must be between {ColorRange.MIN_VALUE.value} and {ColorRange.MAX_VALUE.value}"):
                 ColorProcessingConfig(target=target)
 
     def test_max_color_diff_validation_valid_values(self):
-        """Test max_color_diff validation with valid values."""
-        # Arrange
-        valid_diffs = [0.0, 0.5, 1.0]
+        """Test max_color_diff validation with valid values using range constants."""
+        valid_diffs = [
+            ColorRange.MIN_VALUE.value,
+            0.5,
+            ColorRange.MAX_VALUE.value
+        ]
 
         for max_diff in valid_diffs:
-            # Act & Assert (no exception should be raised)
             config = ColorProcessingConfig(max_color_diff=max_diff)
             assert config.max_color_diff == max_diff
 
     def test_max_color_diff_validation_invalid_values(self):
-        """Test max_color_diff validation with invalid values."""
-        # Arrange
-        invalid_diffs = [-0.1, 1.1, 2.0]
+        """Test max_color_diff validation with invalid values outside valid ranges."""
+        invalid_diffs = [
+            ColorRange.MIN_VALUE.value - 0.1,
+            ColorRange.MAX_VALUE.value + 0.1,
+            2.0
+        ]
 
         for max_diff in invalid_diffs:
-            # Act & Assert
-            with pytest.raises(ValueError, match="Max color diff must be between 0.0 and 1.0"):
+            with pytest.raises(ValueError, match=f"Max color diff must be between {ColorRange.MIN_VALUE.value} and {ColorRange.MAX_VALUE.value}"):
                 ColorProcessingConfig(max_color_diff=max_diff)
 
     def test_all_parameters_validation_together(self):
         """Test validation when all parameters are set."""
-        # Arrange
         threshold = 0.9
         target = 0.1
         max_color_diff = 0.05
 
-        # Act
         config = ColorProcessingConfig(
             threshold=threshold,
             target=target,
             max_color_diff=max_color_diff
         )
 
-        # Assert
         assert config.threshold == threshold
         assert config.target == target
         assert config.max_color_diff == max_color_diff

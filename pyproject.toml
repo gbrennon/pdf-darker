@@ -41,7 +41,7 @@ addopts = [
 # Coverage configuration
 [tool.coverage.run]
 source = ["src/pdf_darker"]
-omit = ["tests/*"]
+omit = ["tests/*", "src/pdf_darker/core/ports/*.py"]
 branch = true
 
 [tool.coverage.report]

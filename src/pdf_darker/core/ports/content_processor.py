@@ -1,22 +1,37 @@
-"""Content stream processor port interface."""
+"""Content stream processor protocol interface.
 
-from abc import ABC, abstractmethod
+This interface demonstrates Protocol-based design:
+- Uses structural typing instead of nominal typing
+- Implementations don't need explicit inheritance
+- Enables duck typing with type safety
+- More Pythonic than ABC inheritance
+"""
+
+from typing import Protocol
 
 from ..models import ColorProcessingConfig
 
 
-class ContentStreamProcessorPort(ABC):
-    """Interface for processing PDF content streams."""
+class ContentProcessor(Protocol):
+    """Protocol for transforming PDF content streams.
+    
+    Follows Protocol pattern for structural typing:
+    - Implementations match structure, not inheritance
+    - More flexible than ABC-based nominal typing
+    - Enables duck typing with static type checking
+    """
 
-    @abstractmethod
-    def process_stream(self, content_stream: bytes, config: ColorProcessingConfig) -> bytes:
-        """Process a PDF content stream with the given configuration.
+    def process(self, content: bytes, config: ColorProcessingConfig) -> bytes:
+        """Process content bytes according to configuration.
         
         Args:
-            content_stream: PDF content stream bytes
-            config: Color processing configuration
+            content: Raw content bytes to process
+            config: Processing configuration parameters
             
         Returns:
-            Modified content stream bytes
+            Processed content bytes
+            
+        Raises:
+            ValueError: If content cannot be processed
         """
-        raise NotImplementedError("Subclasses must implement process_stream method")
+        ...

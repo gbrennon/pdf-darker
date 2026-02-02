@@ -1,33 +1,44 @@
-"""File system port interface."""
+"""Filesystem operations protocol interface.
 
-from abc import ABC, abstractmethod
+This interface demonstrates Protocol-based design:
+- Uses structural typing instead of nominal typing
+- Implementations don't need explicit inheritance
+- Enables duck typing with type safety
+- More Pythonic than ABC inheritance
+"""
+
+from typing import Protocol
 from pathlib import Path
 from typing import Union
 
 
-class FileSystemPort(ABC):
-    """Interface for file system operations."""
+class FileSystem(Protocol):
+    """Protocol for filesystem operations.
+    
+    Follows Protocol pattern for structural typing:
+    - Implementations match structure, not inheritance
+    - More flexible than ABC-based nominal typing
+    - Enables duck typing with static type checking
+    """
 
-    @abstractmethod
     def exists(self, path: Union[str, Path]) -> bool:
-        """Check if a file exists.
+        """Check if a file or directory exists.
         
         Args:
-            path: File path to check
+            path: Path to check
             
         Returns:
-            True if file exists, False otherwise
+            True if path exists, False otherwise
         """
-        raise NotImplementedError("Subclasses must implement exists method")
+        ...
 
-    @abstractmethod
     def to_path(self, path: Union[str, Path]) -> Path:
         """Convert string or Path to Path object.
         
         Args:
-            path: String or Path object
+            path: Path-like object to convert
             
         Returns:
             Path object
         """
-        raise NotImplementedError("Subclasses must implement to_path method")
+        ...
